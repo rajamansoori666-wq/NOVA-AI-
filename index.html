@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova AI</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #080d1c;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #121d38;
+  font-size: 27px;
+  color: #54d9ff;
+}
+.robot {
+  font-size: 85px;
+  margin-top: 35px;
+}
+h2 { color: #54d9ff; }
+.chat {
+  margin: 20px;
+  padding: 15px;
+  background: #15213b;
+  border-radius: 15px;
+}
+input {
+  width: 65%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+}
+button {
+  padding: 13px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #16bde8;
+  color: white;
+  font-weight: bold;
+}
+#answer {
+  padding: 15px;
+  min-height: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>✨ NOVA AI</header>
+
+<div class="robot">🤖</div>
+
+<h2>नमस्ते! मैं Nova हूँ</h2>
+<p>आपकी Personal AI Assistant</p>
+
+<div class="chat">
+  <div id="answer">मुझसे कुछ भी पूछिए!</div>
+
+  <input id="question" placeholder="यहाँ लिखें...">
+
+  <button onclick="ask()">Send</button>
+  <button onclick="speak()">🔊 Voice</button>
+  <button onclick="listen()">🎤 बोलें</button>
+</div>
+
+<script>
+function ask() {
+ let q = document.getElementById("question").value;
+ let a = "नमस्ते! मैं Nova AI हूँ। आपने पूछा: " + q;
+ document.getElementById("answer").innerText = a;
+}
+
+function speak() {
+ let text = document.getElementById("answer").innerText;
+ let msg = new SpeechSynthesisUtterance(text);
+ msg.lang = "hi-IN";
+ speechSynthesis.speak(msg);
+}
+
+function listen() {
+ let Speech = window.SpeechRecognition ||
+              window.webkitSpeechRecognition;
+
+ if (!Speech) {
+   alert("आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है।");
+   return;
+ }
+
+ let recognition = new Speech();
+ recognition.lang = "hi-IN";
+ recognition.onresult = function(e) {
+   document.getElementById("question").value =
+   e.results[0][0].transcript;
+ };
+ recognition.start();
+}
+</script>
+
+</body>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova AI</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #080d1c;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #121d38;
+  font-size: 27px;
+  color: #54d9ff;
+}
+.robot {
+  font-size: 85px;
+  margin-top: 35px;
+}
+h2 { color: #54d9ff; }
+.chat {
+  margin: 20px;
+  padding: 15px;
+  background: #15213b;
+  border-radius: 15px;
+}
+input {
+  width: 65%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+}
+button {
+  padding: 13px;
+  margin: 5px;
+  border: none;
+  border-radius: 10px;
+  background: #16bde8;
+  color: white;
+  font-weight: bold;
+}
+#answer {
+  padding: 15px;
+  min-height: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>✨ NOVA AI</header>
+
+<div class="robot">🤖</div>
+
+<h2>नमस्ते! मैं Nova हूँ</h2>
+<p>आपकी Personal AI Assistant</p>
+
+<div class="chat">
+  <div id="answer">मुझसे कुछ भी पूछिए!</div>
+
+  <input id="question" placeholder="यहाँ लिखें...">
+
+  <button onclick="ask()">Send</button>
+  <button onclick="speak()">🔊 Voice</button>
+  <button onclick="listen()">🎤 बोलें</button>
+</div>
+
+<script>
+function ask() {
+ let q = document.getElementById("question").value;
+ let a = "नमस्ते! मैं Nova AI हूँ। आपने पूछा: " + q;
+ document.getElementById("answer").innerText = a;
+}
+
+function speak() {
+ let text = document.getElementById("answer").innerText;
+ let msg = new SpeechSynthesisUtterance(text);
+ msg.lang = "hi-IN";
+ speechSynthesis.speak(msg);
+}
+
+function listen() {
+ let Speech = window.SpeechRecognition ||
+              window.webkitSpeechRecognition;
+
+ if (!Speech) {
+   alert("आपके ब्राउज़र में Voice Recognition उपलब्ध नहीं है।");
+   return;
+ }
+
+ let recognition = new Speech();
+ recognition.lang = "hi-IN";
+ recognition.onresult = function(e) {
+   document.getElementById("question").value =
+   e.results[0][0].transcript;
+ };
+ recognition.start();
+}
+</script>
+
+</body>
+</html>￼Enter
